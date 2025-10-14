@@ -11,6 +11,8 @@ export const BookDetailsPage: React.FC = () => {
   const [book, setBook] = useState<Book | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string>('')
+  const [isInWishlist, setIsInWishlist] = useState(false)
+  const [wishlistLoading, setWishlistLoading] = useState(false)
 
   const fetchBook = useCallback(async () => {
     try {
@@ -34,11 +36,35 @@ export const BookDetailsPage: React.FC = () => {
     }
   }, [id])
 
+  const checkWishlistStatus = useCallback(async () => {
+    if (!user || !id) return
+
+    try {
+      const { data, error } = await supabase
+        .from('wishlist')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('book_id', id)
+        .maybeSingle()
+
+      if (error && error.code !== 'PGRST116') throw error
+      setIsInWishlist(!!data)
+    } catch (error) {
+      console.error('Error checking wishlist status:', error)
+    }
+  }, [user, id])
+
   useEffect(() => {
     if (id) {
       fetchBook()
     }
   }, [id, fetchBook])
+
+  useEffect(() => {
+    if (user && id) {
+      checkWishlistStatus()
+    }
+  }, [user, id, checkWishlistStatus])
 
   const handleDelete = async () => {
     if (!book || !confirm('Are you sure you want to delete this book listing?')) return
@@ -54,6 +80,41 @@ export const BookDetailsPage: React.FC = () => {
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred'
       setError(errorMessage)
+    }
+  }
+
+  const handleWishlistToggle = async () => {
+    if (!user || !book) return
+
+    setWishlistLoading(true)
+    try {
+      if (isInWishlist) {
+        // Remove from wishlist
+        const { error } = await supabase
+          .from('wishlist')
+          .delete()
+          .eq('user_id', user.id)
+          .eq('book_id', book.id)
+
+        if (error) throw error
+        setIsInWishlist(false)
+      } else {
+        // Add to wishlist
+        const { error } = await supabase
+          .from('wishlist')
+          .insert({
+            user_id: user.id,
+            book_id: book.id
+          })
+
+        if (error) throw error
+        setIsInWishlist(true)
+      }
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Failed to update wishlist'
+      setError(errorMessage)
+    } finally {
+      setWishlistLoading(false)
     }
   }
 
@@ -173,9 +234,17 @@ export const BookDetailsPage: React.FC = () => {
                       Contact Seller via WhatsApp
                     </button>
                     
-                    <button className="w-full flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
-                      <Heart className="h-5 w-5 mr-2" />
-                      Add to Wishlist
+                    <button
+                      onClick={handleWishlistToggle}
+                      disabled={wishlistLoading}
+                      className={`w-full flex items-center justify-center px-6 py-3 border text-base font-medium rounded-md ${
+                        isInWishlist
+                          ? 'border-red-300 text-red-700 bg-red-50 hover:bg-red-100'
+                          : 'border-gray-300 text-gray-700 bg-white hover:bg-gray-50'
+                      } disabled:opacity-50 disabled:cursor-not-allowed`}
+                    >
+                      <Heart className={`h-5 w-5 mr-2 ${isInWishlist ? 'fill-current text-red-500' : ''}`} />
+                      {wishlistLoading ? 'Updating...' : (isInWishlist ? 'Remove from Wishlist' : 'Add to Wishlist')}
                     </button>
                   </>
                 )}
