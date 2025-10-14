@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useAuth } from '../../contexts/AuthContext'
+import { useAuth } from '../../hooks/useAuth'
 import { Link } from 'react-router-dom'
 
 interface SignupFormData {
@@ -137,10 +137,11 @@ export const SignupForm: React.FC = () => {
 
             <div>
               <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
-                Phone Number (Optional)
+                Phone Number
               </label>
               <input
                 {...register('phone', {
+                  required: 'Phone number is required',
                   pattern: {
                     value: /^[6-9]\d{9}$/,
                     message: 'Please enter a valid 10-digit Indian phone number',

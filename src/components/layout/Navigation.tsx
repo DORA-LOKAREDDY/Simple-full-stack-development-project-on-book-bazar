@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../../contexts/AuthContext'
+import { useAuth } from '../../hooks/useAuth'
 import { BookOpen, User, Heart, Settings, LogOut, Plus } from 'lucide-react'
 
 export const Navigation: React.FC = () => {

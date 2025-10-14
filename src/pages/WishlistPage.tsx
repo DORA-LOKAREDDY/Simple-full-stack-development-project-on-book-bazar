@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { Heart, Trash2 } from 'lucide-react'
 import { supabase, type Book, type Wishlist } from '../lib/supabase'
-import { useAuth } from '../contexts/AuthContext'
+import { useAuth } from '../hooks/useAuth'
 import { BookCard } from '../components/books/BookCard'
 
 export const WishlistPage: React.FC = () => {

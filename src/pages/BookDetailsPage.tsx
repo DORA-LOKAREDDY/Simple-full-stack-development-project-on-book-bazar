@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { Heart, MessageCircle, Edit, Trash2, Calendar, User } from 'lucide-react'
 import { supabase, type Book } from '../lib/supabase'
-import { useAuth } from '../contexts/AuthContext'
+import { useAuth } from '../hooks/useAuth'
 
 export const BookDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>()

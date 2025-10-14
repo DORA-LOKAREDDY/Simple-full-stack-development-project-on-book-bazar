@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Users, BookOpen, Activity, Trash2, Eye, Calendar } from 'lucide-react'
 import { supabase, type Book } from '../lib/supabase'
-import { useAuth } from '../contexts/AuthContext'
+import { useAuth } from '../hooks/useAuth'
 
 interface AdminStats {
   totalUsers: number

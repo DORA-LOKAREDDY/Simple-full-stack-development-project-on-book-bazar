@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { Plus, Edit, Trash2, Eye } from 'lucide-react'
 import { supabase, type Book } from '../lib/supabase'
-import { useAuth } from '../contexts/AuthContext'
+import { useAuth } from '../hooks/useAuth'
 
 export const MyBooksPage: React.FC = () => {
   const { user } = useAuth()
