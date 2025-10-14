@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "project": "Book Bazaar",
+    "date": "2025-10-14",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "Book Bazaar is a peer-to-peer platform for users to list, exchange, or sell used books, designed for book enthusiasts, students, and casual readers seeking affordable books and easy transactions.",
+  "core_goals": [
+    "Enable users to create, browse, and manage book listings with full CRUD capabilities.",
+    "Allow users to contact sellers directly via WhatsApp with pre-filled messages.",
+    "Provide a secure authentication system with role-based access (user/admin).",
+    "Support user profile management including wishlists for favorite books.",
+    "Offer admin moderation with minimal analytics for monitoring platform health."
+  ],
+  "key_features": [
+    "User Authentication with email/password via Supabase including role management (admin vs standard user).",
+    "Book Management with full create, read, update, delete operations and image upload support.",
+    "Advanced Search and Filtering by book title, author, genre, price range, and condition.",
+    "WhatsApp Integration for direct seller contact via pre-filled messaging.",
+    "User Profile Management enabling users to view and edit their information and manage wishlists.",
+    "Wishlist feature for saving and managing favorite books.",
+    "Admin Dashboard providing role-based access for managing listings, deleting inappropriate content, and viewing minimal analytics.",
+    "Responsive Navigation with protected route handling to secure user and admin views.",
+    "Complete Routing System for public and protected routes.",
+    "Secure password storage and JWT-based session management through Supabase Auth."
+  ],
+  "user_flow_summary": [
+    "User signs up or logs in via email and password; authentication state controls access to protected routes.",
+    "Authenticated user creates a new book listing by specifying details and uploading optional images.",
+    "User browses book listings on homepage with grid view, utilizes search and filters to narrow down listings.",
+    "User views detailed book information and contacts seller via WhatsApp using a pre-filled message template.",
+    "User saves favorite books to their wishlist and manages it on their profile page.",
+    "Admin users access an admin dashboard to moderate listings, delete inappropriate content, and view platform analytics.",
+    "Navigation adapts responsively with menus reflecting user roles and authentication state."
+  ],
+  "validation_criteria": [
+    "All book CRUD operations must function correctly with image upload support.",
+    "Authentication must securely manage sessions with role-based access control enforced.",
+    "Search and filtering should accurately return relevant book listings based on user queries.",
+    "WhatsApp contact links must open with correctly pre-filled messages.",
+    "Wishlist additions and removals must persist correctly to user profiles.",
+    "Admin dashboard must restrict access to admins only and allow moderation actions.",
+    "Responsive navigation and routing must prevent unauthorized page access.",
+    "Security considerations including password hashing, input validation, and role restrictions must be in place and tested."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "TypeScript",
+      "React 19",
+      "Vite",
+      "TailwindCSS",
+      "Supabase",
+      "PostgreSQL",
+      "React Router",
+      "React Hook Form",
+      "PostCSS",
+      "Autoprefixer"
+    ],
+    "features": [
+      {
+        "name": "Authentication System",
+        "description": "Complete authentication with login, signup, and protected routes using Supabase Auth",
+        "files": [
+          "src/contexts/AuthContext.tsx",
+          "src/components/auth/LoginForm.tsx",
+          "src/components/auth/SignupForm.tsx",
+          "src/components/auth/ProtectedRoute.tsx"
+        ]
+      },
+      {
+        "name": "Book Management",
+        "description": "Full CRUD operations for book listings with image upload and detailed views",
+        "files": [
+          "src/components/books/BookCard.tsx",
+          "src/pages/HomePage.tsx",
+          "src/pages/BookDetailsPage.tsx",
+          "src/pages/CreateBookPage.tsx",
+          "src/pages/EditBookPage.tsx",
+          "src/pages/MyBooksPage.tsx"
+        ]
+      },
+      {
+        "name": "Search and Filtering",
+        "description": "Advanced search by title/author and filtering by genre, price range, and condition",
+        "files": [
+          "src/components/books/SearchAndFilters.tsx"
+        ]
+      },
+      {
+        "name": "WhatsApp Integration",
+        "description": "Direct contact seller functionality with pre-filled WhatsApp messages",
+        "files": [
+          "src/pages/BookDetailsPage.tsx"
+        ]
+      },
+      {
+        "name": "Navigation and Layout",
+        "description": "Responsive navigation with user menu and protected route navigation",
+        "files": [
+          "src/components/layout/Navigation.tsx",
+          "src/components/layout/Layout.tsx"
+        ]
+      },
+      {
+        "name": "User Profile Management",
+        "description": "User profile viewing and editing functionality",
+        "files": [
+          "src/pages/ProfilePage.tsx"
+        ]
+      },
+      {
+        "name": "Wishlist Feature",
+        "description": "Save and manage favorite books in personal wishlist",
+        "files": [
+          "src/pages/WishlistPage.tsx"
+        ]
+      },
+      {
+        "name": "Admin Dashboard",
+        "description": "Role-based admin interface for managing listings and analytics",
+        "files": [
+          "src/pages/AdminDashboardPage.tsx"
+        ]
+      },
+      {
+        "name": "Supabase Configuration",
+        "description": "Database client setup with type definitions and environment configuration",
+        "files": [
+          "src/lib/supabase.ts",
+          ".env",
+          "supabase/config.toml"
+        ]
+      },
+      {
+        "name": "Database Schema",
+        "description": "PostgreSQL schema with tables for users, books, wishlist, and activity logging",
+        "files": [
+          "supabase/migrations/20251014162359_book_bazaar_schema.sql",
+          "setup-storage.sql"
+        ]
+      },
+      {
+        "name": "Routing System",
+        "description": "Complete React Router setup with protected and public routes",
+        "files": [
+          "src/App.tsx"
+        ]
+      }
+    ]
+  }
+}
